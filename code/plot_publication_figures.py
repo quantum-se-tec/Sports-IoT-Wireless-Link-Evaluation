@@ -48,7 +48,7 @@ ax.plot(ref, meta['analytical_ber'], 'o', markersize=5)
 ax.annotate(r'Analytical mean $7.35\times 10^{-4}$',
             xy=(ref, meta['analytical_ber']), xytext=(17.0, 4.5e-3),
             arrowprops=dict(arrowstyle='->', lw=0.8), fontsize=8.5)
-# BER target and horizontal Eb/N0 penalties (Figure 4 in the manuscript).
+# BER target and horizontal Eb/N0 penalties.
 target_ber = 1e-3
 
 def crossing_at_ber(rows, field, target):
