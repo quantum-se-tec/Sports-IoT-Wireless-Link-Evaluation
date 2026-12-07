@@ -1,30 +1,37 @@
-# Section VI: Reproducibility Package
+# Reproducible Link-Level Evaluation for Sports IoT
 
-This package provides source code, reference configurations, numerical outputs, and figures accompanying the manuscript **Wireless Communications for Sports IoT: A Taxonomy, Comparative Architecture Survey, and Link-Level Performance Evaluation**.
+This repository provides the Python source code, reference configurations, numerical results, validation tests, and figures associated with Section 6 of the manuscript:
 
-## Directory structure
+**Wireless Communications for Sports IoT: A Taxonomy, Comparative Architecture, and Link-Level Performance Evaluation**
 
-- `config/`: reference scenario configurations for cycling and multi-athlete evaluations.
-- `code/shared/body_channel.py`: synthetic Markov-posture and AR(1)-shadowing channel model.
-- `code/cycling/scripts/cycling_ber_analysis.py`: cycling-link analytical integration, Monte Carlo estimation, and sensitivity analysis.
-- `code/cycling/tests/`: tests for the cycling calculations.
-- `code/multiathlete/scripts/multiathlete_interference.py`: multi-athlete SINR and conditional BER model.
-- `code/multiathlete/scripts/multiathlete_validation.py`: controlled multi-athlete comparisons, common-geometry sensitivity analysis, independent probability checks, and confidence intervals.
-- `code/multiathlete/tests/`: tests for the multi-athlete calculations.
-- `results/cycling/` and `results/multiathlete/`: numerical CSV/JSON data used for the figures and tables.
-- `code/plot_publication_figures.py`: generation of the four PDF figures from saved numerical data.
-- `code/verify_section6_results.py`: consistency checks against reported numerical reference values.
-- `figures/`: the four PDF figures.
+The numerical study considers two idealized wireless-link scenarios: (i) a cycling link with posture-dependent attenuation and temporally correlated shadowing, and (ii) a multi-athlete scenario with independently active co-channel interferers. The package supports examination and reproduction of the reported model-based results.
 
-## Requirements
+## Repository contents
 
-Python 3.10 or later, with NumPy, SciPy, and Matplotlib. From the package root:
+- `config/` — Reference parameters for both evaluation scenarios.
+- `code/shared/body_channel.py` — Synthetic posture-state and correlated-shadowing model.
+- `code/cycling/scripts/cycling_ber_analysis.py` — Cycling-link analytical calculations, Monte Carlo evaluation, and sensitivity analysis.
+- `code/cycling/tests/` — Unit tests for the cycling evaluation.
+- `code/multiathlete/scripts/multiathlete_interference.py` — Co-channel interference, SINR, and conditional BER calculations.
+- `code/multiathlete/scripts/multiathlete_validation.py` — Activity-loading comparisons, sensitivity analyses, numerical validation, and confidence intervals.
+- `code/multiathlete/tests/` — Unit tests for the multi-athlete evaluation.
+- `code/plot_publication_figures.py` — Generates four publication figures from the supplied numerical results.
+- `code/verify_section6_results.py` — Checks the supplied results against the numerical reference values reported in Section 6.
+- `results/cycling/` and `results/multiathlete/` — Reference numerical datasets and summary files.
+- `figures/` — Four PDF figures corresponding to Figures 7–10 in the manuscript.
+- `requirements.txt` — Python package dependencies.
+
+## Software requirements
+
+Python 3.10 or later, with NumPy, SciPy, and Matplotlib. From the repository root, install the dependencies using:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Test numerical consistency
+## Verify the supplied results
+
+Run the unit tests and numerical consistency checks from the repository root:
 
 ```bash
 python -m unittest discover -s code/cycling/tests -q
@@ -32,29 +39,40 @@ python -m unittest discover -s code/multiathlete/tests -q
 python code/verify_section6_results.py
 ```
 
-## Generate figures from supplied results
+The verification script checks the distributed reference results and the presence of the four publication PDFs. It is intended to validate the supplied dataset, rather than arbitrary parameter changes.
+
+## Recreate the publication figures
+
+Generate Figures 7–10 from the numerical datasets in `results/`:
 
 ```bash
 python code/plot_publication_figures.py
-python code/verify_section6_results.py
 ```
 
-## Recompute numerical datasets
+The script writes the four PDF files to `figures/`, replacing files with the same names.
 
-Run the following from the package root. The example destinations are separate from the supplied results directory.
+## Recompute the numerical results
+
+The following commands run the reference evaluations and save new outputs separately from the distributed datasets:
 
 ```bash
 python code/cycling/scripts/cycling_ber_analysis.py --out output/cycling
 python code/multiathlete/scripts/multiathlete_validation.py --out output/multiathlete
 ```
 
-The two commands produce the cycling dataset and the multi-athlete controlled-comparison dataset. Both multi-athlete figures use the same model and a common 4-m reference geometry. To regenerate figures after recomputing results, place the newly generated files in the corresponding `results/` directories and run `code/plot_publication_figures.py`.
+The simulations use the reference configuration files in `config/` by default. For an independent comparison, inspect the newly generated CSV and JSON files alongside those in `results/`.
 
-## Modeling assumptions and interpretation
+The figure-generation script reads the datasets in `results/` by default. To plot recomputed datasets, replace the corresponding reference result files with the new outputs after retaining a backup of the original files. The numerical verification script is tied to the distributed reference values and may not pass for modified configurations.
 
-- Cycling uses synthetic posture-dependent attenuation and temporally correlated Gaussian shadowing in decibels; no athlete-derived channel measurements were used to calibrate the assumed parameters.
-- Both evaluations use a coherent orthogonal BFSK reference error formula. Multi-athlete interference is represented through an equivalent-Gaussian aggregate-power approximation.
-- Activity variables and effective co-channel coupling do not implement BLE channel hopping, access procedures, or packet collisions.
-- Confidence intervals quantify numerical sampling variability across independent trajectories; time samples within a trajectory can be correlated.
-- Received-power threshold crossings and idealized bit or packet error calculations are not measured BLE packet-delivery or outage statistics.
-- The models do not estimate operational sports-network reliability, end-to-end latency, battery life, or security overhead.
+## Model scope and limitations
+
+- The cycling model uses assumed posture-related attenuation and correlated Gaussian shadowing in decibels. Its parameters were not calibrated against measured cycling radio channels.
+- Both evaluations use an ideal coherent orthogonal binary frequency-shift keying (BFSK) reference detector. The multi-athlete evaluation approximates aggregate co-channel interference using equivalent Gaussian noise.
+- Interferer activation and effective coupling are abstract modeling parameters; the simulations do not implement Bluetooth Low Energy (BLE) frequency hopping, medium-access procedures, retransmissions, or packet collisions.
+- Reported confidence intervals characterize Monte Carlo sampling uncertainty across independent trajectories. Observations within an individual trajectory may be temporally correlated.
+- Model-predicted BER and received-power threshold crossings do not constitute measured packet error rates, packet delivery, or outage statistics.
+- The results do not establish operational network reliability, latency, energy consumption, or security performance for a deployed sports IoT system.
+
+## Citation
+
+When using this code or its results in academic work, please cite the associated manuscript using its title above and the bibliographic details of the published article when available.
