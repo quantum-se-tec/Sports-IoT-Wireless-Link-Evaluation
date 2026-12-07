@@ -1,0 +1,118 @@
+{
+  "scenario_name": "reference_illustrative_not_calibrated",
+  "n_runs": 180,
+  "n_steps": 900,
+  "dt_seconds": 0.2,
+  "seed": 20261113,
+  "distance_m": 1.6,
+  "outage_mean": 0.10735802469135804,
+  "outage_ci95_low": 0.10083951088994193,
+  "outage_ci95_high": 0.11387653849277414,
+  "margin_mean_db": 12.706737366331607,
+  "margin_mean_ci95_low": 12.448802214207744,
+  "margin_mean_ci95_high": 12.96467251845547,
+  "received_power_mean_dbm": -82.29326263366838,
+  "received_power_mean_ci95_low": -82.55119778579224,
+  "received_power_mean_ci95_high": -82.03532748154451,
+  "received_power_quantiles_dbm": {
+    "p01": -101.7551589028626,
+    "p05": -97.91847328419279,
+    "p50": -80.94847488904392,
+    "p95": -70.1610108056859,
+    "p99": -67.18189469414452
+  },
+  "stationary_posture_fractions": {
+    "favorable": 0.5022026431718061,
+    "partial_obstruction": 0.3039647577092513,
+    "strong_obstruction": 0.1938325991189427
+  },
+  "empirical_posture_fractions": {
+    "favorable": 0.4965061728395062,
+    "partial_obstruction": 0.30577777777777776,
+    "strong_obstruction": 0.19771604938271606
+  },
+  "configuration": {
+    "scenario_name": "reference_illustrative_not_calibrated",
+    "n_runs": 180,
+    "n_steps": 900,
+    "burn_in_steps": 250,
+    "dt_seconds": 0.2,
+    "seed": 20261113,
+    "distance_m": 1.6,
+    "posture_mean_loss_db": [
+      0.0,
+      10.0,
+      20.0
+    ],
+    "posture_transition": [
+      [
+        0.97,
+        0.025,
+        0.005
+      ],
+      [
+        0.04,
+        0.93,
+        0.03
+      ],
+      [
+        0.015,
+        0.045,
+        0.94
+      ]
+    ],
+    "shadow_sigma_db": 4.0,
+    "shadow_rho": 0.9,
+    "budget": {
+      "frequency_hz": 2440000000.0,
+      "d0_m": 0.5,
+      "distance_min_m": 0.6,
+      "distance_max_m": 1.6,
+      "path_loss_exponent": 2.2,
+      "tx_power_dbm": -20.0,
+      "tx_antenna_gain_dbi": -5.0,
+      "rx_antenna_gain_dbi": -5.0,
+      "extra_hardware_loss_db": 0.0,
+      "thermal_temperature_k": 290.0,
+      "receiver_noise_figure_db": 6.0,
+      "equivalent_noise_bandwidth_hz": 1000000.0,
+      "reference_bit_rate_bps": 1000000.0,
+      "reference_ble_le1m_sensitivity_dbm": -95.0,
+      "body_excess_loss_db": [
+        0.0,
+        10.0,
+        20.0
+      ],
+      "target_ideal_bfsk_ber": 0.001
+    }
+  },
+  "provenance": {
+    "primary_model": "Mean received-power link budget",
+    "literature_motivates": "on/off-body movements, shadowing variability, orientation and time dependence, NOT current numerical choices",
+    "simulation_only": [
+      "posture losses",
+      "Markov transitions",
+      "Gaussian AR1 sigma/rho",
+      "geometry",
+      "noise figure",
+      "antennas",
+      "transmit power example"
+    ],
+    "outage_definition": "Instantaneous received power below nRF52840 LE 1M reference sensitivity (-95 dBm), NOT BLE packet drop rate",
+    "confidence_interval": "95% Student-t across independent trajectories, not individual correlated time samples",
+    "not_modeled": [
+      "measured cycling channel",
+      "BLE GFSK BER or PDR",
+      "MAC/frequency hopping",
+      "antenna/body coupling measured",
+      "fast multipath fading",
+      "measurement uncertainty"
+    ]
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  }
+}

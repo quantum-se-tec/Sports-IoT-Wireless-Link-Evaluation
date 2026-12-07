@@ -1,0 +1,90 @@
+{
+  "source": "Shared synthetic body-channel model (reorganized English-language release)",
+  "ideal_modulation": "Orthogonal coherent BFSK in AWGN, NOT BLE GFSK",
+  "channel": "Markov posture + lognormal-dB AR(1) temporal shadowing",
+  "reference_ebn0_db": 32.68690783581184,
+  "reference_snr_db": 32.68690783581184,
+  "rx_unshadowed_dbm": -75.28827935841628,
+  "noise_dbm": -107.97518719422811,
+  "receiver_hardware_sensitivity_dbm": -95.0,
+  "equivalent_noise_bandwidth_hz": 1000000.0,
+  "reference_bit_rate_bps": 1000000.0,
+  "analytical_ber": 0.0007351492124677875,
+  "temporal_predicted_ber": 0.000739798329921062,
+  "temporal_ber_ci95": [
+    0.0006755200635558343,
+    0.0008040765962862897
+  ],
+  "independent_mixture_ber": 0.0007313044383326743,
+  "analytical_conditional_PER_256bits": 0.03595290695159721,
+  "temporal_conditional_PER_256bits": 0.03548860923731781,
+  "independent_mixture_conditional_PER_256bits": 0.03588653865225864,
+  "ber_exceedance_time_fraction": 0.0455,
+  "receiver_sensitivity_crossing_fraction": 0.10404722222222222,
+  "ber_exceedance_episodes": {
+    "total_episodes": 4709,
+    "left_censored": 18,
+    "right_censored": 18,
+    "both_censored": 0,
+    "complete_episodes": 4673
+  },
+  "mean_complete_ber_exceedance_s": 0.6954846993366146,
+  "GH_quadrature_diff_max_abs": 1.6653345369377348e-16,
+  "AWGN_decision_validation": [
+    {
+      "ebn0_db": 0.0,
+      "theoretical_ber": 0.15865525393145707,
+      "independent_decision_errors": 55797,
+      "bits": 350000,
+      "montecarlo_ber": 0.15942,
+      "z_diff": 1.2383318763873326
+    },
+    {
+      "ebn0_db": 3.0,
+      "theoretical_ber": 0.07889587198172437,
+      "independent_decision_errors": 27545,
+      "bits": 350000,
+      "montecarlo_ber": 0.0787,
+      "z_diff": -0.4298578230171177
+    },
+    {
+      "ebn0_db": 6.0,
+      "theoretical_ber": 0.023007138877866016,
+      "independent_decision_errors": 7986,
+      "bits": 350000,
+      "montecarlo_ber": 0.02281714285714286,
+      "z_diff": -0.7497241925957129
+    },
+    {
+      "ebn0_db": 9.0,
+      "theoretical_ber": 0.0024133104196338625,
+      "independent_decision_errors": 849,
+      "bits": 350000,
+      "montecarlo_ber": 0.002425714285714286,
+      "z_diff": 0.14955783646187829
+    }
+  ],
+  "n_runs": 400,
+  "steps": 900,
+  "packet_length_bits": 256,
+  "per_approximation": "E[1-(1-Pb(t))^256] conditional independent errors given quasi-static Eb/N0; no coding/CRC/hopping/retries",
+  "not_modeled": [
+    "BLE GFSK PHY",
+    "fast fading",
+    "cochannel interference",
+    "measured cyclist channel",
+    "antenna polarization dynamics",
+    "packet scheduling",
+    "hopping",
+    "CRC",
+    "coding",
+    "retransmission",
+    "MAC",
+    "temperature drift"
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  }
+}

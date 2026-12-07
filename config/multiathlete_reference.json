@@ -1,0 +1,21 @@
+{
+  "scope": "Illustrative same-channel additive Gaussian interference proxy; NOT BLE PHY or MAC",
+  "seed": 20261113,
+  "n_runs": 120,
+  "n_steps": 600,
+  "n_interferers": 4,
+  "receiver_xy_m": [1.6, 0.0],
+  "desired_tx_xy_m": [0.0, 0.0],
+  "interferer_distances_m": [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0],
+  "interferer_azimuths_deg": [0.0, 60.0, 135.0, 210.0, 290.0, 20.0, 120.0, 250.0],
+  "interferer_tx_dbm": -20.0,
+  "interferer_tx_antenna_gain_dbi": -5.0,
+  "interferer_rx_antenna_gain_dbi": -5.0,
+  "interferer_extra_loss_db": 0.0,
+  "interferer_static_shadow_sigma_db": 2.0,
+  "activity_stationary_probability": 0.15,
+  "activity_p_stay_on": 0.80,
+  "cochannel_power_coupling": 1.0,
+  "packet_bits_illustrative": 256,
+  "note": "One time sample is 0.2 s synthetic channel time, not a BLE slot, transmission or packet. Interference treated as noise."
+}

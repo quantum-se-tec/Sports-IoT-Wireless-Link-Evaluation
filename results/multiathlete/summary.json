@@ -1,0 +1,31 @@
+{
+  "scope": "Only ideal coherent BFSK over AWGN-equivalent interference; no BLE GFSK, no MAC, no packets, no channel hopping",
+  "analytic_reference": {
+    "exact": 0.08563376288132109,
+    "mc": 0.08568348294689632,
+    "se": 0.00013154087307891158,
+    "z_score": 0.37798187294531455,
+    "draws": 500000
+  },
+  "seed_sensitivity": 1771,
+  "n_runs_sensitivity": 240,
+  "n_steps_sensitivity": 450,
+  "results_count": 35,
+  "convergence_count": 24,
+  "source_sha256": {
+    "multiathlete_interference.py": "d045950cadf276181cbe038b17faedfc3f4844a18599f5fac27c7b62477abe72",
+    "multiathlete_validation.py": "d93b0441ae9a34e92b4738be50ab79543f10bd7f8586b8bee50b83d0a111585a",
+    "body_channel.py": "cd93ba29a58b078831121543fb6859acc03ee296eda848c4f13a157d5a675fa0"
+  },
+  "np_version": "2.3.5",
+  "python": "3.13.5",
+  "methodological_limitations": [
+    "Synthetic postures and positions",
+    "K and total activity disentangled",
+    "CI between independent trajectories",
+    "Same desired channel paired by seed and run",
+    "Receiver isotropic equivalent: azimuth invariant",
+    "Interference as AWGN-equivalent power only",
+    "No calibrated RF, BLE/GFSK, MAC, collision, packet or hopping model"
+  ]
+}
